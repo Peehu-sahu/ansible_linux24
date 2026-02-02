@@ -1,0 +1,87 @@
+---
+#playbook to know file or directory and if it doent exist aask user confirmation whetheer you want to create file or not
+- hosts: localhost
+  become: yes
+  ignore_errors: yes
+  tasks:
+    - name: take user input to check
+      pause:
+        prompt: "enter the full path"
+      register: pat
+
+    - name: displaying the input path
+      debug:
+        msg: "{{pat}}"
+    - name: capturing the user input path
+      set_fact:
+        fin_pat: "{{pat['user_input']}}"
+
+    - name: displaying full final path
+      debug:
+        msg: "{{fin_pat}}"
+    - name: verifying path existence
+      stat:
+        path: "{{fin_pat}}"
+      register: details
+
+    - name: displaying pATH details
+      debug:
+        msg: "{{details}}"
+
+    - name: capturing path existence confirmation
+      set_fact:
+        exsis_conf: "{{details['stat']['exists']}}"
+      register: path_exsis_conf
+
+    - name: confirming path exists
+      debug:
+        msg: "path {{fin_pat}} exists"
+      when:
+        - exsis_conf == true
+
+    - name: confirming path doesnt exsist
+      debug:
+        msg: "path {{fin_pat}} doesnt exist"
+      when:
+        - exsis_conf == false
+    - name: capturing variable for confirming file or directory
+      set_fact:
+        fil_dire_che: "{{details['stat']['isdir']}}"
+      when:
+        - exsis_conf == true
+
+    - name: confirmation is file
+      debug:
+        msg: "path {{fin_pat}}  is a file"
+      when:
+        - fil_dire_che == false
+
+    - name: confirming path is directory
+      debug:
+        msg: "path {{fin_pat}} is directory"
+      when:
+        - fil_dire_che == true
+
+    - name: take user input
+      pause:
+        prompt: "enter '1' to create file '2' to create directory"
+      register: opt
+
+    - name: capturin guser input
+      set_fact:
+        fin_opt: "{{opt['user_input']}}"
+
+
+    - name: creating file
+      file:
+        dest: "{{fin_pat}}"
+        state: touch
+      when:
+        - fin_opt == "1"
+    - name: creating folder
+      file:
+        dest: "{{fin_pat}}"
+        state: directory
+      when:
+        - fin_opt == "2"
+
