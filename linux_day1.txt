@@ -1,0 +1,573 @@
+$ free
+               total        used        free      shared  buff/cache   avail                                                                                able
+Mem:         8128460      222820     7008056        1228      897584     763                                                                                1932
+Swap:        8388604           0     8388604
+ansible@ansible:~$ pwd
+/home/ansible
+ansible@ansible:~$ cd ~
+ansible@ansible:~$ df -h
+Filesystem                   Size  Used Avail Use% Mounted on
+tmpfs                        794M  1.2M  793M   1% /run
+/dev/mapper/ubuntu--vg-root  307G  4.7G  287G   2% /
+tmpfs                        3.9G     0  3.9G   0% /dev/shm
+tmpfs                        5.0M     0  5.0M   0% /run/lock
+/dev/sda1                    470M  309M  137M  70% /boot
+tmpfs                        794M  4.0K  794M   1% /run/user/1001
+ansible@ansible:~$ who
+ansible  pts/0        2025-12-23 03:10 (192.168.0.5)
+ansible@ansible:~$ last
+ansible  pts/0        192.168.0.5      Tue Dec 23 03:10   still logged in
+reboot   system boot  5.15.0-118-gener Tue Dec 23 00:35   still running
+reboot   system boot  5.15.0-118-gener Wed Sep 11 21:17 - 22:48  (01:30)
+ansible  pts/0        192.168.0.5      Wed Aug 14 18:55 - 18:55  (00:00)
+root     pts/1        192.168.0.5      Wed Aug 14 18:37 - 18:54  (00:16)
+ansible  pts/0        192.168.0.5      Wed Aug 14 18:37 - 18:54  (00:17)
+ansible  pts/0        192.168.0.5      Wed Aug 14 18:34 - 18:35  (00:00)
+reboot   system boot  5.15.0-86-generi Wed Aug 14 17:35 - 07:46  (14:10)
+reboot   system boot  5.15.0-86-generi Mon Oct 16 16:24 - 16:26  (00:02)
+root     pts/0        192.168.0.5      Mon Oct 16 15:42 - 15:47  (00:04)
+reboot   system boot  5.15.0-86-generi Mon Oct 16 15:23 - 15:47  (00:24)
+reboot   system boot  5.15.0-86-generi Mon Oct 16 08:45 - 08:56  (00:11)
+ansible  pts/0        192.168.0.5      Fri Oct 13 19:45 - 19:52  (00:07)
+reboot   system boot  5.15.0-86-generi Fri Oct 13 19:44 - 19:53  (00:08)
+ansible  pts/0        192.168.0.5      Fri Oct 13 18:47 - 18:48  (00:00)
+ansible  pts/1        192.168.0.5      Fri Oct 13 18:40 - 18:40  (00:00)
+ansible  pts/0        192.168.0.5      Fri Oct 13 18:39 - 18:40  (00:00)
+ansible  pts/0        192.168.0.5      Fri Oct 13 18:19 - 18:38  (00:19)
+reboot   system boot  5.15.0-86-generi Fri Oct 13 17:48 - 18:50  (01:01)
+root     pts/0        192.168.0.5      Thu Oct 12 19:59 - 19:59  (00:00)
+ansible  pts/0        192.168.0.5      Thu Oct 12 19:56 - 19:58  (00:01)
+ansible  pts/1        192.168.0.5      Thu Oct 12 19:50 - 19:51  (00:01)
+root     pts/0        192.168.0.5      Thu Oct 12 19:26 - 19:51  (00:25)
+reboot   system boot  5.15.0-86-generi Thu Oct 12 19:25 - 19:59  (00:34)
+root     pts/0        192.168.0.5      Wed Oct 11 22:07 - 22:08  (00:01)
+root     pts/0        192.168.0.5      Wed Oct 11 22:05 - 22:06  (00:00)
+root     pts/0        192.168.0.5      Wed Oct 11 22:05 - 22:05  (00:00)
+reboot   system boot  5.15.0-86-generi Wed Oct 11 21:41 - 22:11  (00:29)
+root     pts/1        192.168.0.5      Wed Oct 11 18:32 - 18:45  (00:13)
+root     pts/0        192.168.0.5      Wed Oct 11 18:15 - 18:15  (00:00)
+reboot   system boot  5.15.0-86-generi Wed Oct 11 18:02 - 18:46  (00:43)
+root     pts/1        192.168.0.5      Wed Oct 11 16:41 - 16:41  (00:00)
+root     pts/1        192.168.0.5      Wed Oct 11 16:38 - 16:40  (00:02)
+root     pts/0        192.168.0.5      Wed Oct 11 16:37 - 16:44  (00:06)
+reboot   system boot  5.15.0-86-generi Wed Oct 11 16:35 - 16:44  (00:08)
+root     pts/0        192.168.0.5      Tue Oct 10 16:40 - 16:40  (00:00)
+reboot   system boot  5.15.0-86-generi Tue Oct 10 16:40 - 16:41  (00:01)
+root     pts/0        192.168.0.5      Tue Oct 10 16:28 - down   (00:11)
+root     tty1                          Tue Oct 10 16:25 - down   (00:14)
+reboot   system boot  5.15.0-86-generi Tue Oct 10 16:24 - 16:39  (00:15)
+root     pts/0        192.168.0.5      Tue Oct 10 16:08 - down   (00:15)
+root     pts/0        192.168.0.5      Tue Oct 10 16:07 - 16:08  (00:01)
+root     tty1                          Tue Oct 10 15:50 - down   (00:33)
+reboot   system boot  5.4.0-164-generi Tue Oct 10 15:50 - 16:23  (00:33)
+root     tty1                          Tue Oct 10 15:48 - down   (00:02)
+root     tty1                          Tue Oct 10 15:43 - 15:48  (00:05)
+root     pts/0        192.168.0.5      Tue Oct 10 15:03 - 15:13  (00:10)
+reboot   system boot  4.4.0-210-generi Tue Oct 10 15:03 - 15:13  (00:10)
+root     pts/0        192.168.0.5      Tue Oct 10 14:54 - crash  (00:08)
+reboot   system boot  4.4.0-122-generi Tue Oct 10 14:53 - 15:13  (00:20)
+reboot   system boot  4.4.0-62-generic Tue May  8 10:15 - 10:23  (00:07)
+
+wtmp begins Tue May  8 10:15:51 2018
+ansible@ansible:~$ cd /tmp
+ansible@ansible:/tmp$ cat > ww
+10
+20
+^[
+cs /tmp
+cd
+^C
+ansible@ansible:/tmp$ ls -ltr
+total 28
+drwx------ 2 root    root    4096 Dec 23 00:35 snap-private-tmp
+drwx------ 3 root    root    4096 Dec 23 00:35 systemd-private-af4942a8ceb14                                                                                b41a983cadde7354fe0-systemd-timesyncd.service-RVCdPR
+drwx------ 3 root    root    4096 Dec 23 00:35 systemd-private-af4942a8ceb14                                                                                b41a983cadde7354fe0-systemd-resolved.service-U9v717
+drwx------ 3 root    root    4096 Dec 23 00:35 systemd-private-af4942a8ceb14                                                                                b41a983cadde7354fe0-systemd-logind.service-rZhOvT
+drwx------ 3 root    root    4096 Dec 23 00:35 systemd-private-af4942a8ceb14                                                                                b41a983cadde7354fe0-ModemManager.service-l0J6ZZ
+drwx------ 2 root    root    4096 Dec 23 00:35 vmware-root_754-2965513717
+-rw-rw-r-- 1 ansible ansible   19 Dec 24 01:30 ww
+ansible@ansible:/tmp$ mkdir wrs
+ansible@ansible:/tmp$ ls -ltr
+total 32
+drwx------ 2 root    root    4096 Dec 23 00:35 snap-private-tmp
+drwx------ 3 root    root    4096 Dec 23 00:35 systemd-private-af4942a8ceb14                                                                                b41a983cadde7354fe0-systemd-timesyncd.service-RVCdPR
+drwx------ 3 root    root    4096 Dec 23 00:35 systemd-private-af4942a8ceb14                                                                                b41a983cadde7354fe0-systemd-resolved.service-U9v717
+drwx------ 3 root    root    4096 Dec 23 00:35 systemd-private-af4942a8ceb14                                                                                b41a983cadde7354fe0-systemd-logind.service-rZhOvT
+drwx------ 3 root    root    4096 Dec 23 00:35 systemd-private-af4942a8ceb14                                                                                b41a983cadde7354fe0-ModemManager.service-l0J6ZZ
+drwx------ 2 root    root    4096 Dec 23 00:35 vmware-root_754-2965513717
+-rw-rw-r-- 1 ansible ansible   19 Dec 24 01:30 ww
+drwxrwxr-x 2 ansible ansible 4096 Dec 24 01:33 wrs
+ansible@ansible:/tmp$ cat ww
+10
+20
+s /tmp
+cd
+ansible@ansible:/tmp$ wc -l ww
+5 ww
+ansible@ansible:/tmp$ wc -w ww
+5 ww
+ansible@ansible:/tmp$ wc -c ww
+19 ww
+ansible@ansible:/tmp$ echo "peehu"
+peehu
+ansible@ansible:/tmp$ echo "princy" >>ww
+ansible@ansible:/tmp$ cat ww
+10
+20
+s /tmp
+cd
+princy
+ansible@ansible:/tmp$ free >>ww
+ansible@ansible:/tmp$ cat ww
+10
+20
+s /tmp
+cd
+princy
+               total        used        free      shared  buff/cache   avail                                                                                able
+Mem:         8128460      223148     7007360        1228      897952     763                                                                                1612
+Swap:        8388604           0     8388604
+ansible@ansible:/tmp$ who >>ww
+ansible@ansible:/tmp$ free >>ww
+ansible@ansible:/tmp$ cat ww
+10
+20
+s /tmp
+cd
+princy
+               total        used        free      shared  buff/cache   avail                                                                                able
+Mem:         8128460      223148     7007360        1228      897952     763                                                                                1612
+Swap:        8388604           0     8388604
+ansible  pts/0        2025-12-23 03:10 (192.168.0.5)
+               total        used        free      shared  buff/cache   avail                                                                                able
+Mem:         8128460      223140     7007360        1228      897960     763                                                                                1628
+Swap:        8388604           0     8388604
+ansible@ansible:/tmp$ uname
+Linux
+ansible@ansible:/tmp$ uname>ww
+ansible@ansible:/tmp$ cat ww
+Linux
+ansible@ansible:/tmp$ free>>ww
+ansible@ansible:/tmp$ for((i=0;i<=50;i++))
+> do
+> echo $i >>filef.txt
+> done
+ansible@ansible:/tmp$ cat filef.txt
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+ansible@ansible:/tmp$ wc -l filef.txt
+51 filef.txt
+ansible@ansible:/tmp$ head filef
+head: cannot open 'filef' for reading: No such file or directory
+ansible@ansible:/tmp$ head filef.txt
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+ansible@ansible:/tmp$ tail filef.txt
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+ansible@ansible:/tmp$ head -15 filef.txt
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+ansible@ansible:/tmp$ head -15 filef.txt |tail -5
+10
+11
+12
+13
+14
+ansible@ansible:/tmp$ head -15 filef.txt |tail -6
+9
+10
+11
+12
+13
+14
+ansible@ansible:/tmp$ head -16  filef.txt |tail -5
+11
+12
+13
+14
+15
+ansible@ansible:/tmp$ head -16  filef.txt |tail -5|head -2
+11
+12
+ansible@ansible:/tmp$ uptime
+ 02:08:53 up 1 day,  1:33,  1 user,  load average: 0.00, 0.00, 0.00
+ansible@ansible:/tmp$ date
+Wed Dec 24 02:11:24 AM EST 2025
+ansible@ansible:/tmp$ date +%y
+25
+ansible@ansible:/tmp$ date +%Y
+2025
+ansible@ansible:/tmp$ date +%m
+12
+ansible@ansible:/tmp$ date +%Y-%m-%d
+2025-12-24
+ansible@ansible:/tmp$ date +%Y/%m/%d
+2025/12/24
+ansible@ansible:/tmp$ date +%Y-%m-%d -d "10days ago"
+2025-12-14
+ansible@ansible:/tmp$ date +%Y-%m-%d -m  "10months  ago"
+date: invalid option -- 'm'
+Try 'date --help' for more information.
+ansible@ansible:/tmp$ date +%Y-%m-%d -d  "10months  ago"
+2025-02-24
+ansible@ansible:/tmp$ date +%Y-%m-%d -d  "10months "
+2026-10-24
+ansible@ansible:/tmp$ date +%Y-%m-%d -d  "10months "
+2026-10-24
+ansible@ansible:/tmp$ date +%Y-%b-%d -d  "10months "
+2026-Oct-24
+ansible@ansible:/tmp$ lp=$(date +%Y-%b-%d -d  "10months ")
+ansible@ansible:/tmp$ cat >$lp
+^C
+ansible@ansible:/tmp$ ls -ltr
+total 40
+drwx------ 2 root    root    4096 Dec 23 00:35 snap-private-tmp
+drwx------ 3 root    root    4096 Dec 23 00:35 systemd-private-af4942a8ceb14                                                                                b41a983cadde7354fe0-systemd-timesyncd.service-RVCdPR
+drwx------ 3 root    root    4096 Dec 23 00:35 systemd-private-af4942a8ceb14                                                                                b41a983cadde7354fe0-systemd-resolved.service-U9v717
+drwx------ 3 root    root    4096 Dec 23 00:35 systemd-private-af4942a8ceb14                                                                                b41a983cadde7354fe0-systemd-logind.service-rZhOvT
+drwx------ 3 root    root    4096 Dec 23 00:35 systemd-private-af4942a8ceb14                                                                                b41a983cadde7354fe0-ModemManager.service-l0J6ZZ
+drwx------ 2 root    root    4096 Dec 23 00:35 vmware-root_754-2965513717
+drwxrwxr-x 2 ansible ansible 4096 Dec 24 01:33 wrs
+-rw-rw-r-- 1 ansible ansible  213 Dec 24 01:44 ww
+-rw-rw-r-- 1 ansible ansible  143 Dec 24 01:49 filef.txt
+drwx------ 3 root    root    4096 Dec 24 08:39 systemd-private-af4942a8ceb14                                                                                b41a983cadde7354fe0-fwupd.service-hdxaYJ
+-rw-rw-r-- 1 ansible ansible    0 Dec 24 08:45 2026-Oct-24
+ansible@ansible:/tmp$ echo $lp
+2026-Oct-24
+ansible@ansible:/tmp$ upt=$(uptime)
+ansible@ansible:/tmp$ echo $upt
+08:50:54 up 1 day, 8:15, 1 user, load average: 0.00, 0.00, 0.00
+ansible@ansible:/tmp$ cd /etc
+ansible@ansible:/etc$ sudo useradd training
+ansible@ansible:/etc$ cat password
+cat: password: No such file or directory
+ansible@ansible:/etc$ sudo cat shadow
+root:$6$8C9z49SL$L10jet64T1xZnlKYXpkHHGUKsYB9JurgPugrLjcrfKbYNjBj8ZvqIvphrG.                                                                                YaUdXZkc5W87PB432uG81PiiVB.:17659:0:99999:7:::
+daemon:*:17212:0:99999:7:::
+bin:*:17212:0:99999:7:::
+sys:*:17212:0:99999:7:::
+sync:*:17212:0:99999:7:::
+games:*:17212:0:99999:7:::
+man:*:17212:0:99999:7:::
+lp:*:17212:0:99999:7:::
+mail:*:17212:0:99999:7:::
+news:*:17212:0:99999:7:::
+uucp:*:17212:0:99999:7:::
+proxy:*:17212:0:99999:7:::
+www-data:*:17212:0:99999:7:::
+backup:*:17212:0:99999:7:::
+list:*:17212:0:99999:7:::
+irc:*:17212:0:99999:7:::
+gnats:*:17212:0:99999:7:::
+nobody:*:17212:0:99999:7:::
+systemd-timesync:*:17212:0:99999:7:::
+systemd-network:*:17212:0:99999:7:::
+systemd-resolve:*:17212:0:99999:7:::
+syslog:*:17212:0:99999:7:::
+_apt:*:17212:0:99999:7:::
+lxd:*:17659:0:99999:7:::
+messagebus:*:17659:0:99999:7:::
+uuidd:*:17659:0:99999:7:::
+dnsmasq:*:17659:0:99999:7:::
+sshd:*:17659:0:99999:7:::
+user:$6$yCNCAbBH$/DAyyKBZ1hLTZj64q2lZV6Q9i49KauwXrqWdG.8mNzMY9EBxkw5clTpznPI                                                                                0gBT80zBD79pcBW.Qxs5yVwAUy.:17659:0:99999:7:::
+ntp:*:17659:0:99999:7:::
+landscape:*:19640:0:99999:7:::
+pollinate:*:19640:0:99999:7:::
+tss:*:19640:0:99999:7:::
+tcpdump:*:19640:0:99999:7:::
+fwupd-refresh:*:19640:0:99999:7:::
+systemd-coredump:!!:19640::::::
+ansible:$y$j9T$CVHvYoMX3zDILCWdWxemg.$taSp1WJssyrbzauAYUHU4mhsVLQFmujQW9Apdo                                                                                EgGk4:19642:0:99999:7:::
+training:!:20446:0:99999:7:::
+ansible@ansible:/etc$ sudo passwd training
+New password:
+Retype new password:
+No password has been supplied.
+New password:
+Retype new password:
+passwd: password updated successfully
+ansible@ansible:/etc$ cat shadow
+cat: shadow: Permission denied
+ansible@ansible:/etc$ sudo cat shadow
+root:$6$8C9z49SL$L10jet64T1xZnlKYXpkHHGUKsYB9JurgPugrLjcrfKbYNjBj8ZvqIvphrG.                                                                                YaUdXZkc5W87PB432uG81PiiVB.:17659:0:99999:7:::
+daemon:*:17212:0:99999:7:::
+bin:*:17212:0:99999:7:::
+sys:*:17212:0:99999:7:::
+sync:*:17212:0:99999:7:::
+games:*:17212:0:99999:7:::
+man:*:17212:0:99999:7:::
+lp:*:17212:0:99999:7:::
+mail:*:17212:0:99999:7:::
+news:*:17212:0:99999:7:::
+uucp:*:17212:0:99999:7:::
+proxy:*:17212:0:99999:7:::
+www-data:*:17212:0:99999:7:::
+backup:*:17212:0:99999:7:::
+list:*:17212:0:99999:7:::
+irc:*:17212:0:99999:7:::
+gnats:*:17212:0:99999:7:::
+nobody:*:17212:0:99999:7:::
+systemd-timesync:*:17212:0:99999:7:::
+systemd-network:*:17212:0:99999:7:::
+systemd-resolve:*:17212:0:99999:7:::
+syslog:*:17212:0:99999:7:::
+_apt:*:17212:0:99999:7:::
+lxd:*:17659:0:99999:7:::
+messagebus:*:17659:0:99999:7:::
+uuidd:*:17659:0:99999:7:::
+dnsmasq:*:17659:0:99999:7:::
+sshd:*:17659:0:99999:7:::
+user:$6$yCNCAbBH$/DAyyKBZ1hLTZj64q2lZV6Q9i49KauwXrqWdG.8mNzMY9EBxkw5clTpznPI                                                                                0gBT80zBD79pcBW.Qxs5yVwAUy.:17659:0:99999:7:::
+ntp:*:17659:0:99999:7:::
+landscape:*:19640:0:99999:7:::
+pollinate:*:19640:0:99999:7:::
+tss:*:19640:0:99999:7:::
+tcpdump:*:19640:0:99999:7:::
+fwupd-refresh:*:19640:0:99999:7:::
+systemd-coredump:!!:19640::::::
+ansible:$y$j9T$CVHvYoMX3zDILCWdWxemg.$taSp1WJssyrbzauAYUHU4mhsVLQFmujQW9Apdo                                                                                EgGk4:19642:0:99999:7:::
+training:$y$j9T$DPJ4idOIf.WsSjJess42r/$VBG77/J90ikBQ61D3TZgTia7adFDbNM5BtCIw                                                                                B18QD0:20446:0:99999:7:::
+ansible@ansible:/etc$ cd ..
+ansible@ansible:/$ sudo cat /etc/passwd
+root:x:0:0:root:/root:/bin/bash
+daemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin
+bin:x:2:2:bin:/bin:/usr/sbin/nologin
+sys:x:3:3:sys:/dev:/usr/sbin/nologin
+sync:x:4:65534:sync:/bin:/bin/sync
+games:x:5:60:games:/usr/games:/usr/sbin/nologin
+man:x:6:12:man:/var/cache/man:/usr/sbin/nologin
+lp:x:7:7:lp:/var/spool/lpd:/usr/sbin/nologin
+mail:x:8:8:mail:/var/mail:/usr/sbin/nologin
+news:x:9:9:news:/var/spool/news:/usr/sbin/nologin
+uucp:x:10:10:uucp:/var/spool/uucp:/usr/sbin/nologin
+proxy:x:13:13:proxy:/bin:/usr/sbin/nologin
+www-data:x:33:33:www-data:/var/www:/usr/sbin/nologin
+backup:x:34:34:backup:/var/backups:/usr/sbin/nologin
+list:x:38:38:Mailing List Manager:/var/list:/usr/sbin/nologin
+irc:x:39:39:ircd:/run/ircd:/usr/sbin/nologin
+gnats:x:41:41:Gnats Bug-Reporting System (admin):/var/lib/gnats:/usr/sbin/no                                                                                login
+nobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin
+systemd-timesync:x:100:102:systemd Time Synchronization,,,:/run/systemd:/bin                                                                                /false
+systemd-network:x:101:103:systemd Network Management,,,:/run/systemd/netif:/                                                                                bin/false
+systemd-resolve:x:102:104:systemd Resolver,,,:/run/systemd/resolve:/bin/fals                                                                                e
+syslog:x:104:108::/home/syslog:/bin/false
+_apt:x:105:65534::/nonexistent:/bin/false
+lxd:x:106:65534::/var/lib/lxd/:/bin/false
+messagebus:x:107:111::/var/run/dbus:/bin/false
+uuidd:x:108:112::/run/uuidd:/bin/false
+dnsmasq:x:109:65534:dnsmasq,,,:/var/lib/misc:/bin/false
+sshd:x:110:65534::/var/run/sshd:/usr/sbin/nologin
+user:x:1000:1000:user,,,:/home/user:/bin/bash
+ntp:x:111:117::/home/ntp:/bin/false
+landscape:x:103:105::/var/lib/landscape:/usr/sbin/nologin
+pollinate:x:112:1::/var/cache/pollinate:/bin/false
+tss:x:113:119:TPM software stack,,,:/var/lib/tpm:/bin/false
+tcpdump:x:114:122::/nonexistent:/usr/sbin/nologin
+fwupd-refresh:x:115:123:fwupd-refresh user,,,:/run/systemd:/usr/sbin/nologin
+systemd-coredump:x:999:999:systemd Core Dumper:/:/usr/sbin/nologin
+ansible:x:1001:1001:,,,:/home/ansible:/bin/bash
+training:x:1002:1002::/home/training:/bin/sh
+ansible@ansible:/$ sudo cat /etc
+cat: /etc: Is a directory
+ansible@ansible:/$ cd /etc
+ansible@ansible:/etc$ ls -ltr
+total 996
+-rw-r--r-- 1 root root        887 Oct 25  2014 rpc
+-rw-r--r-- 1 root root       2932 Oct 25  2014 protocols
+drwxr-xr-x 2 root root       4096 Mar  6  2015 insserv.conf.d
+-rw-r--r-- 1 root root        771 Mar  6  2015 insserv.conf
+-rw-r--r-- 1 root root       3663 Jun  9  2015 screenrc
+-rw-r--r-- 1 root root        604 Jul  2  2015 deluser.conf
+-rw-r--r-- 1 root root         45 Aug 12  2015 bash_completion
+-rw-r--r-- 1 root root        267 Oct 22  2015 legal
+-rw-r--r-- 1 root root         92 Oct 22  2015 host.conf
+-rw-r--r-- 1 root root        449 Oct 30  2015 mailcap.order
+-rw-r--r-- 1 root root       2969 Nov 10  2015 debconf.conf
+-rw-r--r-- 1 root root        111 Nov 20  2015 magic.mime
+-rw-r--r-- 1 root root        111 Nov 20  2015 magic
+-rw-r----- 1 root daemon      144 Jan 14  2016 at.deny
+-rw-r--r-- 1 root root        191 Jan 18  2016 libaudit.conf
+-rw-r--r-- 1 root root         34 Jan 27  2016 ld.so.conf
+-rw-r--r-- 1 root root        367 Jan 27  2016 bindresvport.blacklist
+-rw-r--r-- 1 root root       1748 Feb  4  2016 inputrc
+-rw-r--r-- 1 root root       2584 Feb 18  2016 gai.conf
+-rw-r--r-- 1 root root        552 Mar 16  2016 pam.conf
+-rw-r--r-- 1 root root       1260 Mar 16  2016 ucf.conf
+-rw-r--r-- 1 root root      14867 Apr 12  2016 ltrace.conf
+drwxr-xr-x 2 root root       4096 Apr 12  2016 binfmt.d
+-rw-r--r-- 1 root root       4942 Jun 14  2016 wgetrc
+drwxr-xr-x 2 root root       4096 Feb 15  2017 opt
+-rw-r--r-- 1 root root       3028 Feb 15  2017 adduser.conf
+-rw-r--r-- 1 root root        195 Feb 15  2017 modules
+-rw-r--r-- 1 root root       6920 Jan 11  2018 overlayroot.conf
+-rw-r--r-- 1 root root        695 May  8  2018 fstab
+drwxr-xr-x 3 root root       4096 May  8  2018 insserv
+drwxr-xr-x 3 root root       4096 May  8  2018 ca-certificates
+drwxr-xr-x 3 root root       4096 May  8  2018 apm
+-rw-r--r-- 1 root root         54 May  8  2018 crypttab
+drwxr-xr-x 4 root root       4096 May  8  2018 logcheck
+drwxr-xr-x 3 root root       4096 May  8  2018 pm
+-rw-r--r-- 1 root root        711 May  8  2018 hosts.deny
+-rw-r--r-- 1 root root        411 May  8  2018 hosts.allow
+drwxr-xr-x 2 root root       4096 May  8  2018 update-notifier
+-rw-r--r-- 1 root root        144 May  8  2018 kernel-img.conf
+lrwxrwxrwx 1 root root         19 May  8  2018 mtab -> ../proc/self/mounts
+-r--r--r-- 1 root root         33 May  8  2018 machine-id
+drwxr-xr-x 2 root root       4096 May  8  2018 docker
+drwxr-xr-x 3 root root       4096 May  8  2018 kubernetes
+-rw-r--r-- 1 root root       1816 Dec 26  2019 ethertypes
+-rw-r--r-- 1 root root       1523 Feb 10  2020 usb_modeswitch.conf
+-rw-r--r-- 1 root root       1382 Feb 11  2020 rsyslog.conf
+drwxr-xr-x 2 root root       4096 Feb 24  2020 usb_modeswitch.d
+-rw-r--r-- 1 root root        138 Mar 24  2020 sos.conf
+-rw-r--r-- 1 root root       2517 Aug 17  2020 ntp.conf
+drwxrwxr-x 2 root landscape  4096 Nov 17  2020 landscape
+-rw-r--r-- 1 root root       4436 Dec 15  2020 hdparm.conf
+-rw-r--r-- 1 root root      12813 Mar 27  2021 services-rw-r--r-- 1 root root       5217 Mar 17  2022 manpath.config
+-rw-r--r-- 1 root root      72029 Mar 21  2022 mime.types
+-rw-r--r-- 1 root root        681 Mar 23  2022 xattr.conf
+-rwxr-xr-x 1 root root        228 Mar 23  2022 nftables.conf
+-rw-r--r-- 1 root root       1136 Mar 23  2022 crontab
+-rw-r--r-- 1 root root        694 Mar 23  2022 fuse.conf
+-rw-r--r-- 1 root root       2319 Apr 18  2022 bash.bashrc
+-rw-r--r-- 1 root root        592 May 25  2022 logrotate.conf
+-rw-r--r-- 1 root root        744 Jun  1  2022 mke2fs.conf
+-rw-r--r-- 1 root root        685 Jun  1  2022 e2scrub.conf
+-rw-r--r-- 1 root root        767 Jul 25  2022 netconfig
+-rw-r--r-- 1 root root         41 Oct 31  2022 multipath.conf
+-rw-r--r-- 1 root root       9390 Apr  3  2023 sudo_logsrvd.conf
+drwxr-xr-x 2 root root       4096 Oct 10  2023 python3.6
+drwxr-xr-x 7 root root       4096 Oct 10  2023 kernel
+drwxr-xr-x 4 root root       4096 Oct 10  2023 X11
+drwxr-xr-x 2 root root       4096 Oct 10  2023 tmpfiles.d
+drwxr-xr-x 4 root root       4096 Oct 10  2023 NetworkManager
+-rw-r--r-- 1 root root        513 Oct 10  2023 nsswitch.conf
+drwx------ 3 root root       4096 Oct 10  2023 cni
+drwxr-xr-x 3 root root       4096 Oct 10  2023 acpi
+drwxr-xr-x 4 root root       4096 Oct 10  2023 resolvconf
+-rw-r--r-- 1 root root      10759 Oct 10  2023 ca-certificates.conf
+drwxr-xr-x 2 root root       4096 Aug 14  2024 bash_completion.d
+drwxr-xr-x 3 root root       4096 Aug 14  2024 default
+drwxr-xr-x 2 root root       4096 Aug 14  2024 cron.daily
+drwxr-xr-x 2 root root       4096 Aug 14  2024 init.d
+drwxr-xr-x 4 root root       4096 Aug 14  2024 dpkg
+drwxr-xr-x 3 root root       4096 Aug 14  2024 update-manager
+drwxr-xr-x 2 root root       4096 Aug 14  2024 pam.d
+drwxr-xr-x 2 root root       4096 Aug 14  2024 logrotate.d
+drwxr-xr-x 2 root root       4096 Aug 14  2024 ubuntu-advantage
+drwxr-xr-x 2 root root       4096 Aug 14  2024 update-motd.d
+-rw-r--r-- 1 root root      23471 Aug 14  2024 ld.so.cache
+-rw-r--r-- 1 root root       3662 Dec 23 00:42 mailcap
+-rw-r--r-- 1 root root       1976 Dec 24 08:55 passwd
+-rw-r--r-- 1 root root        960 Dec 24 08:55 group
+-rw-r----- 1 root shadow      799 Dec 24 08:55 gshadow
+-rw-r--r-- 1 root root         96 Dec 24 08:55 subuid
+-rw-r--r-- 1 root root         96 Dec 24 08:55 subgid
+-rw-r----- 1 root shadow     1411 Dec 24 09:05 shadow
+ansible@ansible:/etc$  cat /etc/passwd|grep training
+training:x:1002:1002::/home/training:/bin/sh
+ansible@ansible:/etc$ getent passwd training
+training:x:1002:1002::/home/training:/bin/sh
+ansible@ansible:/etc$ ^C
+ansible@ansible:/etc$ sudo getent shadow training
+training:$y$j9T$DPJ4idOIf.WsSjJess42r/$VBG77/J90ikBQ61D3TZgTia7adFDbNM5BtCIw                                                                                B18QD0:20446:0:99999:7:::
+ansible@ansible:/etc$ service crond status
+Unit crond.service could not be found.
+ansible@ansible:/etc$ cd ..
+ansible@ansible:/$ service crond status
+Unit crond.service could not be found.
+ansible@ansible:/$ cd /tmp
+ansible@ansible:/tmp$ service crond status
+Unit crond.service could not be found.
+ansible@ansible:/tmp$ ^C
+ansible@ansible:/tmp$ service cron  status
+? cron.service - Regular background program processing daemon
+     Loaded: loaded (/lib/systemd/system/cron.service; enabled; vendor pres>
+     Active: active (running) since Tue 2025-12-23 00:35:37 EST; 1 day 9h a>
+       Docs: man:cron(8)
+   Main PID: 992 (cron)
+      Tasks: 1 (limit: 9388)
+     Memory: 692.0K
+        CPU: 1.021s
+     CGroup: /system.slice/cron.service
+             ??992 /usr/sbin/cron -f -P
